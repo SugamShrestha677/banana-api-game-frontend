@@ -77,6 +77,16 @@ export default function GameNav() {
             >
               <span>🏆</span> Hall of Fame
             </Link>
+            {user.role === 'admin' && (
+              <Link
+                href="/admin/users"
+                role="menuitem"
+                onClick={() => setOpen(false)}
+                className="flex w-full items-center gap-2.5 rounded-xl border-2 border-purple-900/20 bg-purple-100/60 px-3 py-2 text-xs font-black text-purple-950 transition hover:bg-purple-200/80"
+              >
+                <span aria-hidden="true">🛠️</span> Admin Control Panel
+              </Link>
+            )}
           </nav>
         </div>
 
