@@ -55,6 +55,7 @@
 
 import Link from 'next/link';
 import { useAuth } from '@/contexts/AuthContext';
+import GameNav from '@/app/components/game/GameNav';
 
 const FLOATING_BANANAS = [
   { left: '6%',  top: '14%', size: 'text-5xl', delay: '0s',   duration: '9s',  opacity: 'opacity-20' },
@@ -112,44 +113,44 @@ export default function HomePage() {
   const primaryLabel = !loading && user ? 'Continue playing' : 'Start playing free';
 
   return (
-    <div className="min-h-screen bg-white text-slate-900">
+    <div className="min-h-screen bg-slate-950 text-slate-100">
       {/* ── Nav ───────────────────────────────────── */}
-      <header className="sticky top-0 z-40 border-b border-slate-200/70 bg-white/80 backdrop-blur-xl">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6">
-          <Link href="/" className="group flex items-center gap-2.5">
-            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-yellow-300 to-amber-500 text-lg shadow-md shadow-amber-500/30 transition-transform duration-300 group-hover:rotate-12">
-              🍌
-            </span>
-            <span className="text-lg font-extrabold tracking-tight">Banana Guesser</span>
-          </Link>
+      {!loading && user ? (
+        <GameNav />
+      ) : (
+        <header className="sticky top-0 z-40 border-b-3 border-amber-900/30 bg-amber-100/95 backdrop-blur-xl shadow-md">
+          <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-2.5 sm:px-6">
+            <Link href="/" className="group flex items-center gap-2.5">
+              <span className="flex h-10 w-10 items-center justify-center rounded-2xl border-2 border-amber-900/30 bg-gradient-to-br from-yellow-300 via-amber-400 to-amber-500 text-xl shadow-md shadow-amber-900/20 transition-transform duration-300 group-hover:rotate-12 group-hover:scale-105">
+                🍌
+              </span>
+              <div className="flex flex-col">
+                <span className="text-base font-black tracking-tight text-amber-950">
+                  BANANA EXPEDITION
+                </span>
+                <span className="text-[10px] font-extrabold uppercase tracking-widest text-amber-900/60 -mt-0.5">
+                  Tropical Puzzle Arena 🌴
+                </span>
+              </div>
+            </Link>
 
-          <nav className="flex items-center gap-2 sm:gap-3">
-            {!loading && user ? (
+            <nav className="flex items-center gap-2 sm:gap-3">
               <Link
-                href="/play"
-                className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-amber-400 to-yellow-500 px-4 py-2 text-sm font-bold text-amber-950 shadow-sm shadow-amber-500/30 transition hover:from-amber-500 hover:to-yellow-600 active:scale-[0.98]"
+                href="/login"
+                className="rounded-xl border border-amber-900/20 bg-amber-200/60 px-4 py-2 text-xs font-black uppercase text-amber-950 transition hover:bg-amber-300 active:scale-95"
               >
-                Play now →
+                Log in
               </Link>
-            ) : (
-              <>
-                <Link
-                  href="/login"
-                  className="hidden rounded-xl px-4 py-2 text-sm font-semibold text-slate-600 transition hover:bg-slate-100 hover:text-slate-900 sm:inline-flex"
-                >
-                  Log in
-                </Link>
-                <Link
-                  href="/register"
-                  className="inline-flex rounded-xl bg-gradient-to-r from-amber-400 to-yellow-500 px-4 py-2 text-sm font-bold text-amber-950 shadow-sm shadow-amber-500/30 transition hover:from-amber-500 hover:to-yellow-600 active:scale-[0.98]"
-                >
-                  Sign up
-                </Link>
-              </>
-            )}
-          </nav>
-        </div>
-      </header>
+              <Link
+                href="/register"
+                className="inline-flex rounded-xl bg-gradient-to-r from-amber-500 via-yellow-500 to-amber-600 px-4 py-2 text-xs font-black uppercase text-amber-950 shadow-md transition hover:brightness-110 active:scale-95"
+              >
+                Join Free 🍌
+              </Link>
+            </nav>
+          </div>
+        </header>
+      )}
 
       {/* ── Hero ──────────────────────────────────── */}
       <section className="relative overflow-hidden bg-slate-950">

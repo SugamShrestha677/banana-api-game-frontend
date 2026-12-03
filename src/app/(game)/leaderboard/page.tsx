@@ -4,6 +4,8 @@ import { useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
 import { apiRequest } from '@/lib/api-client';
 import { useAuth } from '@/contexts/AuthContext';
+import GameNav from '../../components/game/GameNav';
+import JungleBackground from '../../components/game/JungleBackground';
 
 // ─── Types ──────────────────────────────────────────────
 type Difficulty = 'easy' | 'medium' | 'hard';
@@ -21,6 +23,7 @@ type CurrentUser = {
   rank: number | string;
   username: string;
   highScore: number;
+  avatarUrl?: string | null;
 };
 
 type ApiResponse = {
@@ -147,47 +150,38 @@ export default function LeaderboardPage() {
   const subtitle =
     difficulty === 'all'
       ? total > 0
-        ? `${total.toLocaleString()} ${total === 1 ? 'champion' : 'champions'} across all modes`
-        : 'Be the first to claim the throne'
+        ? `${total.toLocaleString()} ${total === 1 ? 'scout' : 'scouts'} across all jungle trails`
+        : 'Be the first scout to conquer the trails!'
       : total > 0
-      ? `${total.toLocaleString()} ${total === 1 ? 'champion' : 'champions'} in ${activeTab.label} mode`
-      : `No ${activeTab.label} champions yet`;
+      ? `${total.toLocaleString()} ${total === 1 ? 'scout' : 'scouts'} on ${activeTab.label}`
+      : `No ${activeTab.label} scouts yet!`;
 
   return (
-    <main className="relative min-h-screen overflow-hidden bg-gradient-to-br from-yellow-300 via-amber-400 to-orange-500">
-      <div aria-hidden className="pointer-events-none absolute inset-0 select-none">
-        {FLOATING_BANANAS.map((b, i) => (
-          <span
-            key={i}
-            className={`banana-float absolute ${b.size} ${b.opacity}`}
-            style={{
-              left: b.left,
-              top: b.top,
-              animationDelay: b.delay,
-              animationDuration: b.duration,
-            }}
-          >
-            🍌
-          </span>
-        ))}
-      </div>
+    <div className="relative flex min-h-screen flex-col overflow-x-hidden text-slate-900 selection:bg-amber-400 selection:text-amber-950">
+      {/* ── Cartoon Animated Jungle Background Layer ── */}
+      <JungleBackground />
 
-      <div className="relative mx-auto max-w-4xl px-4 py-8 sm:px-6 sm:py-12">
-        {/* ─── Hero ─────────────────────────────── */}
+      <GameNav />
+
+      <main className="relative z-10 mx-auto w-full max-w-5xl px-4 py-6 sm:px-6 sm:py-8">
+        {/* ─── Hero Wooden Billboard ─────────────────────────────── */}
         <div className="mb-6 flex flex-col items-center text-center">
-          <div className="mb-4 flex h-20 w-20 items-center justify-center rounded-3xl bg-gradient-to-br from-yellow-300 to-amber-500 text-4xl shadow-xl shadow-amber-500/40">
-            🏆
+          <div className="inline-flex items-center gap-2 rounded-full border-2 border-amber-900/40 bg-amber-200/90 px-4 py-1.5 text-xs font-black tracking-widest text-amber-950 uppercase shadow-md backdrop-blur-md">
+            <span>🌴</span>
+            <span>JUNGLE TEMPLE OF CHAMPIONS</span>
+            <span>🏆</span>
           </div>
-          <h1 className="text-4xl font-extrabold tracking-tight text-white drop-shadow-lg sm:text-5xl">
-            Hall of Fame
-          </h1>
-          <p className="mt-2 text-sm font-semibold text-amber-950/80">{subtitle}</p>
 
-          <div className="mt-4 flex gap-2">
+          <h1 className="mt-3 text-4xl font-black tracking-tight text-amber-950 drop-shadow-[0_2px_4px_rgba(255,255,255,0.8)] sm:text-5xl font-comic">
+            EXPEDITION <span className="bg-gradient-to-r from-amber-600 via-orange-600 to-yellow-600 bg-clip-text text-transparent">HALL OF FAME</span>
+          </h1>
+          <p className="mt-2 text-sm font-bold text-amber-950/80">{subtitle}</p>
+
+          <div className="mt-4 flex flex-wrap items-center justify-center gap-3">
             <button
               onClick={handleRefresh}
               disabled={loading}
-              className="inline-flex items-center gap-2 rounded-xl border border-white/70 bg-white/80 px-4 py-2 text-xs font-bold text-amber-900 shadow-sm backdrop-blur-sm transition hover:bg-white disabled:opacity-60"
+              className="inline-flex items-center gap-2 rounded-2xl border-2 border-amber-900/30 bg-amber-100/90 px-4 py-2 text-xs font-black text-amber-950 shadow-md backdrop-blur-sm transition hover:bg-amber-200 active:scale-95 disabled:opacity-60 cursor-pointer"
             >
               <svg
                 className={`h-3.5 w-3.5 ${loading ? 'animate-spin' : ''}`}
@@ -199,18 +193,18 @@ export default function LeaderboardPage() {
                 <path d="M21 12a9 9 0 1 1-2.64-6.36" strokeLinecap="round" />
                 <path d="M21 3v6h-6" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
-              Refresh
+              Refresh Scores
             </button>
             <Link
               href="/play"
-              className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-600 px-4 py-2 text-xs font-bold text-white shadow-md shadow-amber-900/20 transition hover:from-amber-600 hover:to-yellow-700"
+              className="inline-flex items-center gap-2 rounded-2xl bg-gradient-to-r from-amber-500 via-yellow-500 to-amber-600 px-5 py-2 text-xs font-black text-amber-950 shadow-md transition hover:brightness-110 active:scale-95 cursor-pointer"
             >
-              Play Now →
+              <span>🌴</span> Play Trails →
             </Link>
           </div>
         </div>
 
-        {/* ─── Difficulty tabs ─────────────────── */}
+        {/* ─── Difficulty tabs (Chunky Wooden Trail Selectors) ─────────────────── */}
         <div className="mb-6 flex flex-wrap justify-center gap-2">
           {DIFFICULTY_TABS.map((tab) => {
             const active = difficulty === tab.value;
@@ -219,21 +213,26 @@ export default function LeaderboardPage() {
                 key={tab.value}
                 onClick={() => setDifficulty(tab.value)}
                 disabled={loading}
-                className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-[11px] font-extrabold uppercase tracking-wider shadow-md transition ${
+                className={`inline-flex items-center gap-1.5 rounded-2xl px-4 py-2 text-xs font-black uppercase tracking-wider shadow-md transition-all active:scale-95 cursor-pointer ${
                   active
-                    ? `bg-gradient-to-r ${tab.accent} text-white ring-2 ring-white/80 scale-105`
-                    : 'bg-white/70 text-amber-900 hover:bg-white'
+                    ? 'bg-amber-900 text-amber-100 border-2 border-amber-950 scale-105 shadow-lg'
+                    : 'bg-amber-100/90 text-amber-950 border-2 border-amber-900/25 hover:bg-amber-200'
                 } disabled:opacity-60`}
               >
                 <span>{tab.emoji}</span>
-                {tab.label}
+                <span>{tab.label}</span>
               </button>
             );
           })}
         </div>
 
+        {/* ─── Current User Card (with Avatar!) ─── */}
         {!authLoading && user && currentUser && !userInVisibleList && (
-          <CurrentUserCard currentUser={currentUser} difficulty={difficulty} />
+          <CurrentUserCard
+            currentUser={currentUser}
+            userAvatar={user.avatarUrl}
+            difficulty={difficulty}
+          />
         )}
 
         {error && <ErrorBanner message={error} onRetry={handleRefresh} />}
@@ -251,8 +250,8 @@ export default function LeaderboardPage() {
                 )}
 
                 {rest.length > 0 && (
-                  <div className="mt-6 overflow-hidden rounded-2xl border border-white/60 bg-white/90 shadow-2xl shadow-amber-900/10 backdrop-blur-xl">
-                    <div className="divide-y divide-amber-100">
+                  <div className="mt-6 overflow-hidden rounded-3xl border-3 border-amber-950/70 bg-amber-50/95 shadow-2xl backdrop-blur-xl">
+                    <div className="divide-y-2 divide-amber-900/15">
                       {rest.map((entry) => (
                         <RankRow
                           key={entry.id}
@@ -269,7 +268,7 @@ export default function LeaderboardPage() {
                     <button
                       onClick={handleLoadMore}
                       disabled={loadingMore}
-                      className="inline-flex items-center gap-2 rounded-xl border border-white/70 bg-white/90 px-6 py-3 text-sm font-bold text-amber-900 shadow-lg shadow-amber-900/10 backdrop-blur-sm transition hover:bg-white disabled:cursor-not-allowed disabled:opacity-60"
+                      className="inline-flex items-center gap-2 rounded-2xl border-2 border-amber-900/30 bg-amber-200/90 px-6 py-3 text-sm font-black text-amber-950 shadow-lg shadow-amber-950/10 backdrop-blur-sm transition hover:bg-amber-300 active:scale-95 disabled:cursor-not-allowed disabled:opacity-60 cursor-pointer"
                     >
                       {loadingMore ? (
                         <>
@@ -283,35 +282,26 @@ export default function LeaderboardPage() {
                             <circle cx="12" cy="12" r="9" className="opacity-25" />
                             <path d="M21 12a9 9 0 0 0-9-9" strokeLinecap="round" />
                           </svg>
-                          Loading…
+                          Loading Scouts…
                         </>
                       ) : (
-                        <>Load more ({total - entries.length} left)</>
+                        <>Load more scouts ({total - entries.length} left)</>
                       )}
                     </button>
                   </div>
                 )}
 
-                <p className="mt-10 text-center text-xs font-semibold text-amber-950/60">
+                <p className="mt-10 text-center text-xs font-black text-amber-900/70">
                   {difficulty === 'all'
-                    ? 'Overall best across all difficulties — powered by the Banana API 🍌'
-                    : `${activeTab.label} mode leaderboard — powered by the Banana API 🍌`}
+                    ? '🌴 Overall best across all jungle trails — Powered by the Banana API 🍌'
+                    : `🌴 ${activeTab.label} mode leaderboard — Powered by the Banana API 🍌`}
                 </p>
               </>
             )}
           </>
         )}
-      </div>
-
-      <style>{`
-        @keyframes banana-float {
-          0%, 100% { transform: translateY(0) rotate(-10deg); }
-          50%      { transform: translateY(-24px) rotate(10deg); }
-        }
-        .banana-float { animation: banana-float 9s ease-in-out infinite; }
-        @media (prefers-reduced-motion: reduce) { .banana-float { animation: none; } }
-      `}</style>
-    </main>
+      </main>
+    </div>
   );
 }
 
@@ -361,43 +351,50 @@ function PodiumCard({
 
   return (
     <div
-      className={`relative flex flex-col items-center rounded-2xl border-2 ${s.border} bg-white/90 p-5 backdrop-blur-xl transition-transform duration-200 hover:-translate-y-1 ${
-        isChampion ? 'shadow-2xl' : 'shadow-xl'
-      } ${s.glow} ${isCurrentUser ? 'ring-4 ring-amber-300/60' : ''}`}
+      className={`relative flex flex-col items-center rounded-3xl border-3 ${s.border} bg-amber-50/95 p-5 backdrop-blur-xl transition-transform duration-200 hover:-translate-y-1 shadow-xl ${s.glow} ${isCurrentUser ? 'ring-4 ring-amber-400' : ''}`}
     >
       {isChampion && (
-        <div className="absolute -top-3 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-gradient-to-r from-amber-400 to-yellow-500 px-3 py-1 text-[10px] font-extrabold uppercase tracking-wider text-amber-950 shadow-lg shadow-amber-500/50">
-          👑 Champion
+        <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-gradient-to-r from-amber-400 via-yellow-400 to-amber-500 px-3.5 py-1 text-[11px] font-black uppercase tracking-wider text-amber-950 shadow-lg border border-amber-900/30">
+          👑 Jungle Chieftain
         </div>
       )}
 
       <div className="mb-2 text-4xl">{MEDALS[place - 1]}</div>
 
       <div
-        className={`mb-3 flex ${s.avatarSize} items-center justify-center rounded-full bg-gradient-to-br ${s.bg} ${s.text} font-extrabold shadow-lg ${s.glow} ring-2 ${s.ring}`}
+        className={`mb-3 flex ${s.avatarSize} items-center justify-center rounded-full overflow-hidden bg-gradient-to-br ${s.bg} ${s.text} font-black shadow-lg ${s.glow} ring-3 ${s.ring}`}
       >
-        {initial}
+        {entry.avatarUrl ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            src={entry.avatarUrl}
+            alt={entry.username}
+            className="h-full w-full object-cover"
+          />
+        ) : (
+          initial
+        )}
       </div>
 
       <p
-        className={`max-w-[140px] truncate text-sm font-extrabold ${
-          isCurrentUser ? 'text-amber-700' : 'text-slate-900'
+        className={`max-w-[140px] truncate text-sm font-black ${
+          isCurrentUser ? 'text-amber-700' : 'text-amber-950'
         }`}
       >
         {entry.username}
       </p>
 
       {isCurrentUser && (
-        <span className="mt-1 rounded bg-amber-100 px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wider text-amber-800">
-          You
+        <span className="mt-1 rounded-full bg-amber-200/90 border border-amber-900/20 px-2 py-0.5 text-[9px] font-black uppercase tracking-wider text-amber-950">
+          Scout You
         </span>
       )}
 
       <p className="mt-2 flex items-baseline gap-1">
-        <span className="text-2xl font-extrabold tabular-nums text-amber-900">
+        <span className="text-2xl font-black tabular-nums text-amber-950">
           {entry.highScore}
         </span>
-        <span className="text-xs font-semibold text-amber-700/70">pts</span>
+        <span className="text-xs font-black text-amber-800">pts</span>
       </p>
     </div>
   );
@@ -418,44 +415,53 @@ function RankRow({
     <div
       className={`flex items-center gap-3 px-4 py-3 transition sm:px-5 ${
         isCurrentUser
-          ? 'bg-gradient-to-r from-amber-50 to-yellow-50'
-          : 'hover:bg-amber-50/50'
+          ? 'bg-amber-100/90'
+          : 'hover:bg-amber-100/50'
       }`}
     >
       <span
-        className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-sm font-extrabold tabular-nums ${
+        className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-xs font-black tabular-nums border ${
           isCurrentUser
-            ? 'bg-amber-400 text-amber-950 shadow-md shadow-amber-500/30'
-            : 'bg-slate-100 text-slate-600'
+            ? 'bg-amber-400 text-amber-950 border-amber-900/30 shadow-md'
+            : 'bg-amber-200/70 text-amber-900 border-amber-900/20'
         }`}
       >
-        {rank}
+        #{rank}
       </span>
 
-      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-amber-200 to-yellow-400 text-sm font-extrabold text-amber-950 shadow-sm">
-        {initial}
+      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl overflow-hidden bg-gradient-to-br from-amber-300 to-yellow-400 text-sm font-black text-amber-950 shadow-sm border border-amber-900/30">
+        {entry.avatarUrl ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            src={entry.avatarUrl}
+            alt={entry.username}
+            className="h-full w-full object-cover"
+          />
+        ) : (
+          initial
+        )}
       </div>
 
       <div className="min-w-0 flex-1">
         <p
-          className={`truncate text-sm font-bold ${
-            isCurrentUser ? 'text-amber-900' : 'text-slate-800'
+          className={`truncate text-sm font-black ${
+            isCurrentUser ? 'text-amber-900' : 'text-amber-950'
           }`}
         >
           {entry.username}
         </p>
         {isCurrentUser && (
-          <p className="text-[10px] font-extrabold uppercase tracking-wider text-amber-700">
-            You
+          <p className="text-[10px] font-black uppercase tracking-wider text-amber-700">
+            ★ You
           </p>
         )}
       </div>
 
       <div className="text-right">
-        <p className="text-lg font-extrabold tabular-nums text-amber-900">
+        <p className="text-lg font-black tabular-nums text-amber-950">
           {entry.highScore}
         </p>
-        <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">
+        <p className="text-[10px] font-black uppercase tracking-wider text-amber-800/70">
           pts
         </p>
       </div>
@@ -466,34 +472,48 @@ function RankRow({
 // ─── Current user card ─────────────────────────────────
 function CurrentUserCard({
   currentUser,
+  userAvatar,
   difficulty,
 }: {
   currentUser: CurrentUser;
+  userAvatar?: string | null;
   difficulty: DifficultyFilter;
 }) {
   const tab = DIFFICULTY_TABS.find((t) => t.value === difficulty)!;
+  const avatar = currentUser.avatarUrl || userAvatar;
+  const initial = currentUser.username[0]?.toUpperCase() ?? '?';
+
   return (
-    <div className="mb-6 overflow-hidden rounded-2xl border-2 border-amber-400 bg-gradient-to-r from-amber-400 via-yellow-400 to-amber-500 shadow-xl shadow-amber-500/30">
+    <div className="mb-6 overflow-hidden rounded-3xl border-3 border-amber-900/40 bg-gradient-to-r from-amber-200 via-yellow-200 to-amber-300 shadow-xl shadow-amber-950/20">
       <div className="flex items-center gap-4 p-4 sm:p-5">
-        <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-white/95 text-2xl shadow-md">
-          🎯
+        <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl overflow-hidden bg-white/95 text-2xl shadow-md border-2 border-amber-900/30">
+          {avatar ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              src={avatar}
+              alt={currentUser.username}
+              className="h-full w-full object-cover"
+            />
+          ) : (
+            <span className="font-black text-amber-950">{initial}</span>
+          )}
         </div>
         <div className="min-w-0 flex-1">
-          <p className="text-[10px] font-extrabold uppercase tracking-[0.15em] text-amber-900/70">
-            Your Rank · {tab.emoji} {tab.label}
+          <p className="text-[10px] font-black uppercase tracking-[0.15em] text-amber-900/80">
+            Your Scout Rank · {tab.emoji} {tab.label}
           </p>
-          <p className="truncate text-xl font-extrabold text-amber-950 sm:text-2xl">
+          <p className="truncate text-xl font-black text-amber-950 sm:text-2xl">
             #{Number(currentUser.rank)}
-            <span className="ml-2 text-sm font-bold text-amber-900/70">
-              as {currentUser.username}
+            <span className="ml-2 text-sm font-bold text-amber-900/80">
+              as @{currentUser.username}
             </span>
           </p>
         </div>
         <div className="text-right">
-          <p className="text-2xl font-extrabold tabular-nums text-amber-950">
+          <p className="text-2xl font-black tabular-nums text-amber-950">
             {currentUser.highScore}
           </p>
-          <p className="text-[10px] font-semibold uppercase tracking-wider text-amber-900/70">
+          <p className="text-[10px] font-black uppercase tracking-wider text-amber-900/70">
             pts
           </p>
         </div>

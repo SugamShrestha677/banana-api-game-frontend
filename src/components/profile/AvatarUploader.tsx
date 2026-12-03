@@ -40,6 +40,28 @@ export default function AvatarUploader() {
     }
   };
 
+  const handleRemoveAvatar = async (e: React.MouseEvent) => {
+    e.stopPropagation();
+    setError('');
+    setUploading(true);
+
+    try {
+      await apiRequest('/users/avatar', {
+        method: 'DELETE',
+      });
+
+      // Reset the user in context to default avatar
+      if (setUser && user) {
+        setUser({ ...user, avatarUrl: '' });
+      }
+    } catch (err) {
+      setError((err as Error).message || 'Failed to remove avatar.');
+    } finally {
+      setUploading(false);
+      if (fileInputRef.current) fileInputRef.current.value = '';
+    }
+  };
+
   if (!user) return null;
 
   const initial = user.username?.[0]?.toUpperCase() ?? '?';
@@ -58,6 +80,20 @@ export default function AvatarUploader() {
           <div className="flex h-24 w-24 items-center justify-center rounded-3xl bg-gradient-to-br from-yellow-300 to-amber-500 text-3xl font-extrabold text-amber-950 shadow-xl shadow-amber-500/40 ring-4 ring-white">
             {initial}
           </div>
+        )}
+
+        {/* Close icon at top right corner to reset to default avatar */}
+        {user.avatarUrl && (
+          <button
+            type="button"
+            onClick={handleRemoveAvatar}
+            disabled={uploading}
+            className="absolute -top-2 -right-2 z-20 flex h-7 w-7 items-center justify-center rounded-full bg-rose-600 text-white shadow-lg hover:bg-rose-700 hover:scale-110 active:scale-95 border-2 border-white transition-all cursor-pointer"
+            title="Reset to default avatar"
+            aria-label="Reset to default avatar"
+          >
+            <span className="text-xs font-black leading-none">✕</span>
+          </button>
         )}
 
         <button
