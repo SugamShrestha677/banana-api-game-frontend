@@ -80,11 +80,9 @@ export default function GameNav() {
             {user.role === 'admin' && (
               <Link
                 href="/admin/users"
-                role="menuitem"
-                onClick={() => setOpen(false)}
-                className="flex w-full items-center gap-2.5 rounded-xl border-2 border-purple-900/20 bg-purple-100/60 px-3 py-2 text-xs font-black text-purple-950 transition hover:bg-purple-200/80"
+                className="flex items-center gap-1.5 rounded-xl border-2 border-purple-900/30 bg-purple-100/90 px-3 py-1.5 text-xs font-black uppercase text-purple-950 shadow-sm transition-all hover:bg-purple-200 hover:shadow active:scale-95"
               >
-                <span aria-hidden="true">🛠️</span> Admin Control Panel
+                <span>👑</span> Admin Panel
               </Link>
             )}
           </nav>
@@ -99,11 +97,20 @@ export default function GameNav() {
             aria-expanded={open}
             className="flex items-center gap-2 rounded-2xl border-2 border-amber-900/30 bg-amber-50 px-2.5 py-1.5 pr-3.5 text-xs font-black text-amber-950 shadow-sm transition hover:border-amber-900/50 hover:bg-amber-200/60 focus:outline-none focus-visible:ring-4 focus-visible:ring-amber-400/50 cursor-pointer active:scale-95"
           >
-            <span className="flex h-7 w-7 items-center justify-center rounded-xl border border-amber-900/30 bg-gradient-to-br from-amber-300 to-yellow-500 text-xs font-black text-amber-950 shadow-inner">
-              {initial}
-            </span>
+            {user.avatarUrl ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                src={user.avatarUrl}
+                alt={user.username}
+                className="h-7 w-7 rounded-xl object-cover border border-amber-900/30 shadow-inner"
+              />
+            ) : (
+              <span className="flex h-7 w-7 items-center justify-center rounded-xl border border-amber-900/30 bg-gradient-to-br from-amber-300 to-yellow-500 text-xs font-black text-amber-950 shadow-inner">
+                {initial}
+              </span>
+            )}
             <span className="hidden max-w-[120px] truncate sm:inline">
-              Scout @{user.username}
+              {user.role === 'admin' ? '👑 Admin' : 'Scout'} @{user.username}
             </span>
             <svg
               className={`h-3.5 w-3.5 text-amber-900/70 transition-transform ${open ? 'rotate-180' : ''}`}
@@ -122,19 +129,42 @@ export default function GameNav() {
           {open && (
             <div
               role="menu"
-              className="dropdown-in absolute right-0 mt-2 w-60 overflow-hidden rounded-2xl border-3 border-amber-900/40 bg-amber-50 shadow-2xl shadow-amber-950/20 backdrop-blur-xl"
+              className="dropdown-in absolute right-0 mt-2 w-64 overflow-hidden rounded-2xl border-3 border-amber-900/40 bg-amber-50 shadow-2xl shadow-amber-950/20 backdrop-blur-xl"
             >
               <div className="border-b-2 border-amber-900/20 bg-amber-200/70 px-4 py-3">
-                <div className="flex items-center gap-1.5">
-                  <span className="text-sm">🧭</span>
-                  <p className="truncate text-sm font-black text-amber-950">
-                    Scout @{user.username}
-                  </p>
+                <div className="flex items-center gap-2.5">
+                  {user.avatarUrl ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                      src={user.avatarUrl}
+                      alt={user.username}
+                      className="h-9 w-9 rounded-xl object-cover border border-amber-900/30 shadow-inner"
+                    />
+                  ) : (
+                    <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-amber-900/30 bg-gradient-to-br from-amber-300 to-yellow-500 text-sm font-black text-amber-950 shadow-inner">
+                      {initial}
+                    </div>
+                  )}
+                  <div className="min-w-0 flex-1">
+                    <p className="truncate text-sm font-black text-amber-950">
+                      {user.role === 'admin' ? '👑 Admin' : '🧭 Scout'} @{user.username}
+                    </p>
+                    <p className="truncate text-[11px] font-bold text-amber-900/70">{user.email}</p>
+                  </div>
                 </div>
-                <p className="mt-0.5 truncate text-[11px] font-bold text-amber-900/70">{user.email}</p>
               </div>
 
               <div className="p-2 space-y-1">
+                {user.role === 'admin' && (
+                  <Link
+                    href="/admin/users"
+                    role="menuitem"
+                    onClick={() => setOpen(false)}
+                    className="flex w-full items-center gap-2.5 rounded-xl border border-purple-900/20 bg-purple-100 px-3 py-2 text-xs font-black text-purple-950 transition hover:bg-purple-200"
+                  >
+                    <span aria-hidden="true">👑</span> Admin Control Panel
+                  </Link>
+                )}
                 <Link
                   href="/play"
                   role="menuitem"

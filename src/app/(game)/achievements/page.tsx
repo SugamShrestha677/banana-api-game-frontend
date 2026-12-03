@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { apiRequest } from '@/lib/api-client';
 import { useAuth } from '@/contexts/AuthContext';
 import GameNav from '../../components/game/GameNav';
+import JungleBackground from '../../components/game/JungleBackground';
 
 // ─── Types ──────────────────────────────────────────────
 export type AchievementItem = {
@@ -176,36 +177,36 @@ export default function AchievementsPage() {
   }
 
   return (
-    <div className="relative flex min-h-screen flex-col bg-gradient-to-br from-yellow-300 via-amber-400 to-orange-500">
+    <div className="relative flex min-h-screen flex-col overflow-x-hidden text-slate-900 selection:bg-amber-400 selection:text-amber-950">
+      <JungleBackground />
       <GameNav />
 
-      {/* Floating background bananas */}
-      <FloatingBananas />
-
-      <main className="relative z-10 mx-auto w-full max-w-5xl px-4 py-8 sm:px-6 sm:py-10">
-        {/* ─── Hero Header & Player Trophy Rank ──────────────────────── */}
-        <section className="relative overflow-hidden rounded-3xl border border-white/70 bg-white/95 p-6 shadow-2xl shadow-amber-950/20 backdrop-blur-xl sm:p-8">
+      <main className="relative z-10 mx-auto w-full max-w-5xl px-4 py-6 sm:px-6 sm:py-8">
+        {/* ─── Hero Header Wooden Billboard ──────────────────────── */}
+        <section className="relative overflow-hidden rounded-3xl border-4 border-amber-950/70 bg-amber-50/95 p-6 shadow-2xl backdrop-blur-xl sm:p-8">
           <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
             {/* Player Info & Title */}
             <div className="flex items-center gap-4">
-              <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-3xl bg-gradient-to-br from-yellow-300 via-amber-400 to-orange-500 text-4xl shadow-xl shadow-amber-500/30 ring-4 ring-white">
-                🏆
+              <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-3xl border-3 border-amber-900/30 bg-gradient-to-br from-yellow-300 via-amber-400 to-amber-500 text-4xl shadow-xl shadow-amber-900/20">
+                🏺
               </div>
               <div>
-                <div className="flex items-center gap-2">
-                  <h1 className="text-2xl font-black tracking-tight text-slate-900 sm:text-3xl">
-                    Badges & Achievements
-                  </h1>
+                <div className="inline-flex items-center gap-1.5 rounded-full border border-amber-900/30 bg-amber-200/80 px-3 py-1 text-[10px] font-black tracking-widest text-amber-950 uppercase">
+                  <span>🌴</span>
+                  <span>EXPEDITION TROPHY VAULT</span>
                 </div>
-                <p className="mt-1 text-sm font-semibold text-slate-600">
-                  Player Rank: <span className="text-amber-600 font-extrabold">{summary.title}</span>
+                <h1 className="mt-1 text-2xl font-black tracking-tight text-amber-950 sm:text-3xl font-comic">
+                  RELIC VAULT & <span className="bg-gradient-to-r from-amber-600 via-orange-600 to-yellow-600 bg-clip-text text-transparent">BADGES</span>
+                </h1>
+                <p className="mt-0.5 text-xs font-bold text-amber-900/80">
+                  Scout Rank: <span className="text-amber-950 font-black">👑 {summary.title}</span>
                 </p>
                 <div className="mt-2 flex flex-wrap gap-2 text-xs">
-                  <span className="rounded-full bg-amber-100 px-3 py-1 font-extrabold text-amber-900">
-                    ⭐ {summary.badgeScore} Badge Points
+                  <span className="rounded-xl border border-amber-900/20 bg-amber-200/90 px-3 py-1 font-black text-amber-950 shadow-sm">
+                    ⭐ {summary.badgeScore} Relic XP
                   </span>
-                  <span className="rounded-full bg-slate-100 px-3 py-1 font-bold text-slate-700">
-                    {summary.unlockedCount} of {summary.total} Completed ({summary.completionPercentage}%)
+                  <span className="rounded-xl border border-amber-900/20 bg-amber-100 px-3 py-1 font-bold text-amber-900">
+                    {summary.unlockedCount} of {summary.total} Discovered ({summary.completionPercentage}%)
                   </span>
                 </div>
               </div>
@@ -215,22 +216,22 @@ export default function AchievementsPage() {
             <div className="flex gap-2">
               <Link
                 href="/play"
-                className="flex items-center gap-2 rounded-2xl bg-gradient-to-r from-amber-400 to-yellow-500 px-5 py-3 text-sm font-black text-amber-950 shadow-lg shadow-amber-500/30 transition hover:from-amber-500 hover:to-yellow-600 active:scale-95"
+                className="flex items-center gap-2 rounded-2xl bg-gradient-to-r from-amber-500 via-yellow-500 to-amber-600 px-5 py-3 text-xs sm:text-sm font-black text-amber-950 shadow-lg transition hover:brightness-110 active:scale-95 cursor-pointer"
               >
-                <span>🍌</span> Play & Unlock More
+                <span>🌴</span> Explore & Unlock More
               </Link>
             </div>
           </div>
 
           {/* Master Progress Bar */}
-          <div className="mt-6 border-t border-amber-100 pt-5">
-            <div className="flex items-center justify-between text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-2">
-              <span>Collection Progress</span>
-              <span className="text-amber-700 font-black">{summary.completionPercentage}% Complete</span>
+          <div className="mt-6 border-t-2 border-amber-900/15 pt-5">
+            <div className="flex items-center justify-between text-xs font-black uppercase tracking-wider text-amber-900/70 mb-2">
+              <span>Jungle Relics Discovery</span>
+              <span className="text-amber-950 font-black">{summary.completionPercentage}% Complete</span>
             </div>
-            <div className="h-4 w-full overflow-hidden rounded-full bg-slate-100 p-0.5 shadow-inner">
+            <div className="relative h-4 w-full overflow-hidden rounded-full bg-amber-950/20 p-0.5 border border-amber-900/30">
               <div
-                className="h-full rounded-full bg-gradient-to-r from-yellow-400 via-amber-500 to-orange-500 shadow-sm transition-all duration-700 ease-out"
+                className="h-full rounded-full bg-gradient-to-r from-amber-400 via-yellow-400 to-emerald-500 shadow-sm transition-all duration-700 ease-out"
                 style={{ width: `${Math.max(4, summary.completionPercentage)}%` }}
               />
             </div>
@@ -238,40 +239,40 @@ export default function AchievementsPage() {
 
           {/* 4 Stat Cards */}
           <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
-            <div className="rounded-2xl border border-amber-200/80 bg-amber-50/70 p-3.5 text-center">
-              <p className="text-[10px] font-black uppercase tracking-wider text-amber-800">Owned Badges</p>
+            <div className="rounded-2xl border-2 border-amber-900/20 bg-amber-100/90 p-3.5 text-center shadow-xs">
+              <p className="text-[10px] font-black uppercase tracking-wider text-amber-800">Owned Relics</p>
               <p className="mt-1 text-2xl font-black text-amber-950">{summary.unlockedCount}</p>
             </div>
-            <div className="rounded-2xl border border-slate-200 bg-slate-50/70 p-3.5 text-center">
-              <p className="text-[10px] font-black uppercase tracking-wider text-slate-600">Available to Claim</p>
-              <p className="mt-1 text-2xl font-black text-slate-800">{summary.lockedCount}</p>
+            <div className="rounded-2xl border-2 border-amber-900/20 bg-amber-100/90 p-3.5 text-center shadow-xs">
+              <p className="text-[10px] font-black uppercase tracking-wider text-amber-800">In Jungle Ruins</p>
+              <p className="mt-1 text-2xl font-black text-amber-950">{summary.lockedCount}</p>
             </div>
-            <div className="rounded-2xl border border-yellow-200 bg-yellow-50/70 p-3.5 text-center">
-              <p className="text-[10px] font-black uppercase tracking-wider text-yellow-800">Badge Score</p>
-              <p className="mt-1 text-2xl font-black text-yellow-950">{summary.badgeScore} XP</p>
+            <div className="rounded-2xl border-2 border-amber-900/20 bg-amber-100/90 p-3.5 text-center shadow-xs">
+              <p className="text-[10px] font-black uppercase tracking-wider text-amber-800">Badge Score</p>
+              <p className="mt-1 text-2xl font-black text-amber-950">{summary.badgeScore} XP</p>
             </div>
-            <div className="rounded-2xl border border-orange-200 bg-orange-50/70 p-3.5 text-center">
-              <p className="text-[10px] font-black uppercase tracking-wider text-orange-800">Completion</p>
-              <p className="mt-1 text-2xl font-black text-orange-950">{summary.completionPercentage}%</p>
+            <div className="rounded-2xl border-2 border-amber-900/20 bg-amber-100/90 p-3.5 text-center shadow-xs">
+              <p className="text-[10px] font-black uppercase tracking-wider text-amber-800">Expedition Mastery</p>
+              <p className="mt-1 text-2xl font-black text-amber-950">{summary.completionPercentage}%</p>
             </div>
           </div>
         </section>
 
         {/* ─── Gamified Collection View Selector (Owned vs Available) ─── */}
-        <section className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <section className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           {/* Main 3 Section Tabs */}
-          <div className="inline-flex rounded-2xl bg-white/90 p-1.5 shadow-lg shadow-amber-950/10 backdrop-blur-md">
+          <div className="inline-flex rounded-2xl border-2 border-amber-900/30 bg-amber-100/90 p-1.5 shadow-md backdrop-blur-md">
             <button
               type="button"
               onClick={() => setViewTab('all')}
-              className={`flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-black transition ${
+              className={`flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-black transition cursor-pointer ${
                 viewTab === 'all'
-                  ? 'bg-gradient-to-r from-amber-400 to-yellow-500 text-amber-950 shadow-md'
-                  : 'text-slate-600 hover:text-slate-900'
+                  ? 'bg-amber-900 text-amber-100 shadow-md'
+                  : 'text-amber-950 hover:bg-amber-200/80'
               }`}
             >
-              <span>🌟</span> All Badges
-              <span className="rounded-full bg-black/10 px-2 py-0.5 text-[10px]">
+              <span>🌟</span> All Relics
+              <span className="rounded-full bg-black/20 px-2 py-0.5 text-[10px]">
                 {all.length}
               </span>
             </button>
@@ -279,14 +280,14 @@ export default function AchievementsPage() {
             <button
               type="button"
               onClick={() => setViewTab('owned')}
-              className={`flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-black transition ${
+              className={`flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-black transition cursor-pointer ${
                 viewTab === 'owned'
-                  ? 'bg-gradient-to-r from-emerald-400 to-green-500 text-emerald-950 shadow-md'
-                  : 'text-slate-600 hover:text-slate-900'
+                  ? 'bg-emerald-700 text-white shadow-md'
+                  : 'text-amber-950 hover:bg-amber-200/80'
               }`}
             >
-              <span>🏆</span> Owned Badges
-              <span className="rounded-full bg-black/10 px-2 py-0.5 text-[10px]">
+              <span>🏆</span> Owned Relics
+              <span className="rounded-full bg-black/20 px-2 py-0.5 text-[10px]">
                 {owned.length}
               </span>
             </button>
@@ -294,22 +295,22 @@ export default function AchievementsPage() {
             <button
               type="button"
               onClick={() => setViewTab('available')}
-              className={`flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-black transition ${
+              className={`flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-black transition cursor-pointer ${
                 viewTab === 'available'
-                  ? 'bg-gradient-to-r from-slate-700 to-slate-900 text-white shadow-md'
-                  : 'text-slate-600 hover:text-slate-900'
+                  ? 'bg-amber-950 text-white shadow-md'
+                  : 'text-amber-950 hover:bg-amber-200/80'
               }`}
             >
-              <span>🔒</span> Available / Locked
-              <span className="rounded-full bg-white/20 px-2 py-0.5 text-[10px]">
+              <span>🔒</span> In Ruins
+              <span className="rounded-full bg-black/20 px-2 py-0.5 text-[10px]">
                 {available.length}
               </span>
             </button>
           </div>
 
           {/* Quick Counter Banner */}
-          <div className="text-right text-xs font-bold text-amber-950">
-            Showing <span className="font-extrabold">{currentList.length}</span> badges
+          <div className="text-right text-xs font-black text-amber-950">
+            Displaying <span className="font-black text-amber-700">{currentList.length}</span> relics
           </div>
         </section>
 
@@ -322,10 +323,10 @@ export default function AchievementsPage() {
                 key={cat.id}
                 type="button"
                 onClick={() => setCategoryFilter(cat.id)}
-                className={`flex items-center gap-1.5 rounded-xl px-3.5 py-1.5 text-xs font-extrabold transition shadow-sm ${
+                className={`flex items-center gap-1.5 rounded-xl px-3.5 py-1.5 text-xs font-black transition-all shadow-xs cursor-pointer ${
                   active
-                    ? 'border-2 border-amber-950 bg-amber-950 text-white shadow-md'
-                    : 'border border-white/60 bg-white/80 text-slate-700 hover:bg-white'
+                    ? 'border-2 border-amber-950 bg-amber-950 text-amber-100 shadow-md scale-105'
+                    : 'border border-amber-900/25 bg-amber-100/90 text-amber-950 hover:bg-amber-200'
                 }`}
               >
                 <span>{cat.emoji}</span> {cat.label}
@@ -364,16 +365,16 @@ export default function AchievementsPage() {
                   <div
                     key={badge.id}
                     onClick={() => setSelectedBadge(badge)}
-                    className={`group relative flex cursor-pointer flex-col justify-between overflow-hidden rounded-3xl border-2 p-5 shadow-lg backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 ${
+                    className={`group relative flex cursor-pointer flex-col justify-between overflow-hidden rounded-3xl border-3 p-5 shadow-lg backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 ${
                       isOwned
-                        ? `bg-white/95 ${tier.cardBorder} ${tier.glow} shadow-amber-950/10`
-                        : 'border-slate-200/80 bg-white/70 opacity-90 hover:opacity-100 hover:border-slate-300'
+                        ? `bg-amber-50/95 ${tier.cardBorder} ${tier.glow} shadow-amber-950/15`
+                        : 'border-amber-900/25 bg-amber-100/60 opacity-85 hover:opacity-100 hover:border-amber-900/40'
                     }`}
                   >
                     {/* Background subtle gradient */}
                     <div
                       className={`pointer-events-none absolute inset-0 bg-gradient-to-br ${
-                        isOwned ? tier.cardBg : 'from-slate-200/20 to-transparent'
+                        isOwned ? tier.cardBg : 'from-amber-200/20 to-transparent'
                       }`}
                     />
 
@@ -385,12 +386,12 @@ export default function AchievementsPage() {
                           className={`relative flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl text-3xl shadow-md transition-transform duration-300 group-hover:scale-105 ${
                             isOwned
                               ? `bg-gradient-to-br ${tier.iconGradient} ring-2 ring-white/60`
-                              : 'bg-slate-200 text-slate-400 grayscale'
+                              : 'bg-amber-200 text-amber-900/40 grayscale border border-amber-900/20'
                           }`}
                         >
                           <span>{badge.icon}</span>
                           {!isOwned && (
-                            <span className="absolute -bottom-1 -right-1 flex h-6 w-6 items-center justify-center rounded-full bg-slate-800 text-[11px] text-white shadow-md">
+                            <span className="absolute -bottom-1 -right-1 flex h-6 w-6 items-center justify-center rounded-full bg-amber-950 text-[11px] text-white shadow-md">
                               🔒
                             </span>
                           )}
@@ -406,7 +407,7 @@ export default function AchievementsPage() {
                           >
                             {tier.emoji} {tier.label}
                           </span>
-                          <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[9px] font-extrabold text-slate-600 uppercase">
+                          <span className="rounded-full bg-amber-200/90 border border-amber-900/15 px-2 py-0.5 text-[9px] font-black text-amber-950 uppercase">
                             +{tier.points} XP
                           </span>
                         </div>
@@ -414,23 +415,23 @@ export default function AchievementsPage() {
 
                       {/* Title & Lore */}
                       <div className="mt-4">
-                        <h3 className="text-base font-black text-slate-900 group-hover:text-amber-600 transition-colors">
+                        <h3 className="text-base font-black text-amber-950 group-hover:text-amber-700 transition-colors">
                           {badge.name}
                         </h3>
-                        <p className="mt-1 text-xs text-slate-600 leading-relaxed line-clamp-2">
+                        <p className="mt-1 text-xs text-amber-900/80 leading-relaxed line-clamp-2">
                           {badge.description}
                         </p>
                       </div>
                     </div>
 
                     {/* Bottom Status / Progress Section */}
-                    <div className="mt-5 border-t border-slate-100 pt-3">
+                    <div className="mt-5 border-t border-amber-900/15 pt-3">
                       {isOwned ? (
                         <div className="flex items-center justify-between text-xs">
-                          <span className="flex items-center gap-1 font-extrabold text-emerald-600">
+                          <span className="flex items-center gap-1 font-black text-emerald-700">
                             <span>✓</span> UNLOCKED
                           </span>
-                          <span className="text-[10px] font-semibold text-slate-400">
+                          <span className="text-[10px] font-bold text-amber-900/70">
                             {badge.unlockedAt
                               ? new Date(badge.unlockedAt).toLocaleDateString(undefined, {
                                   month: 'short',
@@ -442,15 +443,15 @@ export default function AchievementsPage() {
                         </div>
                       ) : (
                         <div>
-                          <div className="flex items-center justify-between text-[11px] font-extrabold text-slate-500 mb-1.5">
+                          <div className="flex items-center justify-between text-[11px] font-black text-amber-900/70 mb-1.5">
                             <span>Progress</span>
-                            <span className="font-bold text-slate-700">
+                            <span className="font-black text-amber-950">
                               {badge.progress} / {badge.targetValue} ({badge.progressPercentage}%)
                             </span>
                           </div>
-                          <div className="h-2 w-full overflow-hidden rounded-full bg-slate-200">
+                          <div className="h-2.5 w-full overflow-hidden rounded-full bg-amber-950/20 p-0.5 border border-amber-900/20">
                             <div
-                              className="h-full rounded-full bg-gradient-to-r from-amber-400 to-yellow-500 transition-all duration-500"
+                              className="h-full rounded-full bg-gradient-to-r from-amber-400 to-yellow-500"
                               style={{ width: `${badge.progressPercentage}%` }}
                             />
                           </div>
@@ -500,8 +501,8 @@ export default function AchievementsPage() {
                     <div
                       className={`mx-auto mb-4 flex h-24 w-24 items-center justify-center rounded-3xl text-5xl shadow-2xl ${
                         isOwned
-                          ? `bg-gradient-to-br ${tier.iconGradient} ring-4 ring-amber-300/40 animate-pulse`
-                          : 'bg-slate-200 text-slate-400 grayscale ring-4 ring-slate-300/40'
+                          ? `bg-gradient-to-br ${tier.iconGradient} ring-4 ring-amber-400/50 animate-pulse`
+                          : 'bg-amber-200 text-amber-900/40 grayscale ring-4 ring-amber-900/20'
                       }`}
                     >
                       <span>{selectedBadge.icon}</span>
@@ -511,39 +512,39 @@ export default function AchievementsPage() {
                       <span className={`rounded-full border px-3 py-0.5 text-xs font-black uppercase ${tier.badge}`}>
                         {tier.emoji} {tier.label} Tier
                       </span>
-                      <span className="rounded-full bg-amber-100 px-3 py-0.5 text-xs font-black text-amber-900 uppercase">
+                      <span className="rounded-full bg-amber-200/90 border border-amber-900/20 px-3 py-0.5 text-xs font-black text-amber-950 uppercase">
                         {selectedBadge.category}
                       </span>
                     </div>
 
-                    <h2 className="text-2xl font-black text-slate-900">{selectedBadge.name}</h2>
-                    <p className="mt-2 text-sm text-slate-600 px-4">{selectedBadge.description}</p>
+                    <h2 className="text-2xl font-black text-amber-950">{selectedBadge.name}</h2>
+                    <p className="mt-2 text-sm font-bold text-amber-900/80 px-4">{selectedBadge.description}</p>
 
                     {/* Progress / Unlock Info */}
-                    <div className="mt-6 rounded-2xl border border-amber-200/80 bg-white/80 p-4 text-left shadow-xs">
-                      <div className="flex items-center justify-between text-xs font-black text-slate-700">
+                    <div className="mt-6 rounded-2xl border-2 border-amber-900/20 bg-amber-100/80 p-4 text-left shadow-xs">
+                      <div className="flex items-center justify-between text-xs font-black text-amber-950">
                         <span>Status</span>
                         {isOwned ? (
-                          <span className="text-emerald-600 font-extrabold flex items-center gap-1">
+                          <span className="text-emerald-700 font-black flex items-center gap-1">
                             ✓ Unlocked on{' '}
                             {selectedBadge.unlockedAt
                               ? new Date(selectedBadge.unlockedAt).toLocaleDateString()
                               : 'Completed'}
                           </span>
                         ) : (
-                          <span className="text-amber-800 font-extrabold">🔒 In Progress</span>
+                          <span className="text-amber-900 font-black">🔒 Hidden in Jungle Ruins</span>
                         )}
                       </div>
 
                       {!isOwned && (
                         <div className="mt-3">
-                          <div className="flex justify-between text-xs font-bold text-slate-500 mb-1">
+                          <div className="flex justify-between text-xs font-black text-amber-900/70 mb-1">
                             <span>Requirement Progress</span>
                             <span>
                               {selectedBadge.progress} / {selectedBadge.targetValue}
                             </span>
                           </div>
-                          <div className="h-2.5 w-full overflow-hidden rounded-full bg-slate-100">
+                          <div className="h-2.5 w-full overflow-hidden rounded-full bg-amber-950/20 p-0.5 border border-amber-900/20">
                             <div
                               className="h-full rounded-full bg-gradient-to-r from-amber-400 to-yellow-500"
                               style={{ width: `${selectedBadge.progressPercentage}%` }}
@@ -558,14 +559,14 @@ export default function AchievementsPage() {
                       <button
                         type="button"
                         onClick={() => handleShare(selectedBadge)}
-                        className="w-full rounded-xl bg-slate-900 py-3 text-xs font-extrabold text-white transition hover:bg-slate-800 active:scale-98"
+                        className="w-full rounded-2xl bg-amber-950 py-3 text-xs font-black text-amber-100 shadow-md transition hover:bg-amber-900 active:scale-95 cursor-pointer"
                       >
-                        {copied ? '✅ Copied to clipboard!' : '📣 Brag & Share Badge'}
+                        {copied ? '✅ Copied to clipboard!' : '📣 Brag & Share Relic'}
                       </button>
                       <button
                         type="button"
                         onClick={() => setSelectedBadge(null)}
-                        className="w-full rounded-xl border border-slate-200 py-2.5 text-xs font-bold text-slate-600 hover:bg-slate-50"
+                        className="w-full rounded-2xl border-2 border-amber-900/20 py-2.5 text-xs font-black text-amber-900 hover:bg-amber-200/70 active:scale-95 cursor-pointer"
                       >
                         Close
                       </button>

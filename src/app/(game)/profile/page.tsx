@@ -5,6 +5,8 @@ import Link from 'next/link';
 import { apiRequest } from '@/lib/api-client';
 import { useAuth } from '@/contexts/AuthContext';
 import AvatarUploader from '@/components/profile/AvatarUploader';
+import GameNav from '../../components/game/GameNav';
+import JungleBackground from '../../components/game/JungleBackground';
 
 // ─── Types ─────────────────────────────────────────────
 type ProfileUser = {
@@ -84,114 +86,124 @@ export default function ProfilePage() {
   });
 
   return (
-    <main className="relative min-h-screen overflow-hidden bg-gradient-to-br from-yellow-300 via-amber-400 to-orange-500">
-      <FloatingBananas />
+    <div className="relative flex min-h-screen flex-col overflow-x-hidden text-slate-900 selection:bg-amber-400 selection:text-amber-950">
+      <JungleBackground />
+      <GameNav />
 
-      <div className="relative mx-auto max-w-3xl px-4 py-8 sm:px-6 sm:py-12">
+      <main className="relative z-10 mx-auto w-full max-w-4xl px-4 py-6 sm:px-6 sm:py-8">
         {/* ─── Hero card ────────────────────────── */}
-        <section className="relative overflow-hidden rounded-3xl border border-white/60 bg-white/90 shadow-2xl shadow-amber-900/20 backdrop-blur-xl">
-  <div className="h-24 bg-gradient-to-r from-amber-400 via-yellow-400 to-orange-400" />
-  <div className="px-6 pb-6 sm:px-8">
-    <div className="-mt-12 flex flex-col items-center gap-4 sm:flex-row sm:items-end">
-      {/* ─── Profile picture with upload overlay ────────── */}
-      <AvatarUploader />
+        <section className="relative overflow-hidden rounded-3xl border-4 border-amber-950/70 bg-amber-50/95 shadow-2xl backdrop-blur-xl">
+          <div className="h-24 bg-gradient-to-r from-amber-400 via-yellow-400 to-amber-500 border-b-2 border-amber-900/20" />
+          <div className="px-6 pb-6 sm:px-8">
+            <div className="-mt-12 flex flex-col items-center gap-4 sm:flex-row sm:items-end">
+              {/* ─── Profile picture with upload overlay ────────── */}
+              <AvatarUploader />
 
-      <div className="flex-1 text-center sm:text-left">
-        <h1 className="text-2xl font-extrabold tracking-tight text-slate-900">
-          {user.username}
-        </h1>
-        <p className="mt-0.5 text-sm text-slate-500">{user.email}</p>
-        <div className="mt-2 flex flex-wrap justify-center gap-2 sm:justify-start">
-          <RoleBadge role={user.role} />
-          <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-slate-600">
-            Joined {joined}
-          </span>
-        </div>
-      </div>
+              <div className="flex-1 text-center sm:text-left">
+                <div className="inline-flex items-center gap-1.5 rounded-full border border-amber-900/30 bg-amber-200/80 px-2.5 py-0.5 text-[10px] font-black uppercase text-amber-950 mb-1">
+                  <span>📜</span> OFFICIAL SCOUT PASSPORT
+                </div>
+                <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-amber-950 font-comic">
+                  {user.username}
+                </h1>
+                <p className="mt-0.5 text-xs font-bold text-amber-900/70">{user.email}</p>
+                <div className="mt-2 flex flex-wrap justify-center gap-2 sm:justify-start">
+                  <RoleBadge role={user.role} />
+                  <span className="rounded-full border border-amber-900/20 bg-amber-100 px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider text-amber-900">
+                    Joined {joined}
+                  </span>
+                </div>
+              </div>
 
-      <div className="flex flex-wrap gap-2">
-        <Link
-          href="/play"
-          className="rounded-xl bg-gradient-to-r from-amber-400 to-yellow-500 px-4 py-2.5 text-sm font-bold text-amber-950 shadow-lg shadow-amber-500/30 transition hover:from-amber-500 hover:to-yellow-600"
-        >
-          Play
-        </Link>
-        <Link
-          href="/achievements"
-          className="rounded-xl border border-amber-300 bg-amber-50 px-4 py-2.5 text-sm font-bold text-amber-900 transition hover:bg-amber-100"
-        >
-          🏅 Badges
-        </Link>
-        <Link
-          href="/leaderboard"
-          className="rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-bold text-slate-700 transition hover:bg-slate-50"
-        >
-          Leaderboard
-        </Link>
-      </div>
-    </div>
-  </div>
-</section>
+              <div className="flex flex-wrap gap-2">
+                <Link
+                  href="/play"
+                  className="rounded-2xl bg-gradient-to-r from-amber-500 via-yellow-500 to-amber-600 px-4 py-2.5 text-xs sm:text-sm font-black text-amber-950 shadow-md transition hover:brightness-110 active:scale-95 cursor-pointer"
+                >
+                  🌴 Play Trails
+                </Link>
+                <Link
+                  href="/achievements"
+                  className="rounded-2xl border-2 border-amber-900/30 bg-amber-200/90 px-4 py-2.5 text-xs sm:text-sm font-black text-amber-950 shadow-sm transition hover:bg-amber-300 active:scale-95 cursor-pointer"
+                >
+                  🏺 Relic Hut
+                </Link>
+                <Link
+                  href="/leaderboard"
+                  className="rounded-2xl border-2 border-amber-900/30 bg-amber-200/90 px-4 py-2.5 text-xs sm:text-sm font-black text-amber-950 shadow-sm transition hover:bg-amber-300 active:scale-95 cursor-pointer"
+                >
+                  🏆 Hall of Fame
+                </Link>
+              </div>
+            </div>
+          </div>
+        </section>
 
         {/* ─── Stats grid ───────────────────────── */}
         <section className="mt-6">
-          <h2 className="mb-3 px-1 text-sm font-extrabold uppercase tracking-wider text-white/90">
-            Your Stats
-          </h2>
+          <div className="mb-3 flex items-center justify-between px-1">
+            <h2 className="text-xs font-black uppercase tracking-wider text-amber-950">
+              Scout Expedition Stats
+            </h2>
+            <span className="text-[11px] font-bold text-amber-900/70">
+              Season Record
+            </span>
+          </div>
+
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
             <StatCard
               icon="🏆"
-              label="High Score"
+              label="Jungle Best"
               value={user.highScore}
               accent="amber"
             />
             <StatCard
               icon="📊"
-              label="Rank"
+              label="Leaderboard Rank"
               value={stats.rank ? `#${stats.rank}` : '—'}
               accent="orange"
             />
             <StatCard
               icon="🎯"
-              label="Accuracy"
+              label="Solve Accuracy"
               value={`${stats.accuracy}%`}
               accent="green"
             />
             <StatCard
               icon="🏅"
-              label="Badges Unlocked"
+              label="Relics Unlocked"
               value={`${stats.achievements?.summary.unlockedCount ?? 0} / ${stats.achievements?.summary.total ?? 16}`}
               accent="red"
             />
           </div>
 
           {/* Secondary line: games played + answers */}
-          <div className="mt-3 flex flex-wrap gap-2 text-[11px] font-semibold text-white/80">
-            <span className="rounded-full bg-white/20 px-3 py-1 backdrop-blur-sm">
-              {stats.gamesPlayed} {stats.gamesPlayed === 1 ? 'game' : 'games'} played
+          <div className="mt-3 flex flex-wrap gap-2 text-[11px] font-black">
+            <span className="rounded-xl border border-amber-900/20 bg-amber-100/90 px-3 py-1 text-amber-950 shadow-xs">
+              🌴 {stats.gamesPlayed} {stats.gamesPlayed === 1 ? 'trail run' : 'trail runs'} completed
             </span>
-            <span className="rounded-full bg-white/20 px-3 py-1 backdrop-blur-sm">
-              {stats.correctAnswers} / {stats.totalAnswers} correct answers
+            <span className="rounded-xl border border-amber-900/20 bg-amber-100/90 px-3 py-1 text-amber-950 shadow-xs">
+              🍌 {stats.correctAnswers} / {stats.totalAnswers} riddles cracked
             </span>
             {stats.achievements && (
-              <span className="rounded-full bg-white/20 px-3 py-1 backdrop-blur-sm">
-                ⭐ {stats.achievements.summary.badgeScore} Badge XP
+              <span className="rounded-xl border border-amber-900/20 bg-amber-100/90 px-3 py-1 text-amber-950 shadow-xs">
+                ⭐ {stats.achievements.summary.badgeScore} Relic XP
               </span>
             )}
           </div>
         </section>
 
         {/* ─── Badges Showcase ───────────────────── */}
-        <section className="mt-8">
-          <div className="overflow-hidden rounded-3xl border border-white/70 bg-white/95 p-6 shadow-xl shadow-amber-900/10 backdrop-blur-xl">
+        <section className="mt-6">
+          <div className="overflow-hidden rounded-3xl border-3 border-amber-950/70 bg-amber-50/95 p-6 shadow-xl backdrop-blur-xl">
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
               <div>
                 <div className="flex items-center gap-2">
-                  <span className="text-xl">🏅</span>
-                  <h2 className="text-lg font-black text-slate-900">Badges Collection Showcase</h2>
+                  <span className="text-xl">🏺</span>
+                  <h2 className="text-lg font-black text-amber-950">Relic Collection Showcase</h2>
                 </div>
-                <p className="mt-0.5 text-xs text-slate-500">
-                  Rank: <span className="font-extrabold text-amber-700">{stats.achievements?.summary.title ?? 'Banana Novice'}</span> •{' '}
+                <p className="mt-0.5 text-xs font-bold text-amber-900/80">
+                  Scout Rank: <span className="font-black text-amber-950">👑 {stats.achievements?.summary.title ?? 'Banana Novice'}</span> •{' '}
                   {stats.achievements?.summary.unlockedCount ?? 0} of {stats.achievements?.summary.total ?? 16} Unlocked (
                   {stats.achievements?.summary.completionPercentage ?? 0}%)
                 </p>
@@ -199,9 +211,9 @@ export default function ProfilePage() {
 
               <Link
                 href="/achievements"
-                className="inline-flex items-center gap-1.5 self-start rounded-xl bg-gradient-to-r from-amber-400 to-yellow-500 px-4 py-2 text-xs font-black text-amber-950 shadow-md transition hover:from-amber-500 hover:to-yellow-600"
+                className="inline-flex items-center gap-1.5 self-start rounded-xl border border-amber-900/30 bg-amber-200/90 px-4 py-2 text-xs font-black text-amber-950 shadow-sm transition hover:bg-amber-300 active:scale-95"
               >
-                View Full Badges Vault →
+                View Relic Vault →
               </Link>
             </div>
 
@@ -211,13 +223,13 @@ export default function ProfilePage() {
                 {stats.achievements.recentOwned.map((ach) => (
                   <div
                     key={ach.id}
-                    className="flex items-center gap-3 rounded-2xl border border-amber-200/80 bg-amber-50/50 p-3"
+                    className="flex items-center gap-3 rounded-2xl border-2 border-amber-900/20 bg-amber-100/80 p-3 shadow-xs"
                   >
-                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-yellow-300 to-amber-500 text-2xl shadow-sm">
+                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-amber-900/20 bg-gradient-to-br from-yellow-300 via-amber-400 to-amber-500 text-2xl shadow-sm">
                       {ach.icon}
                     </span>
                     <div className="min-w-0 flex-1">
-                      <p className="truncate text-xs font-extrabold text-slate-900">{ach.name}</p>
+                      <p className="truncate text-xs font-black text-amber-950">{ach.name}</p>
                       <p className="text-[10px] uppercase font-bold text-amber-700">{ach.tier}</p>
                     </div>
                   </div>
@@ -240,16 +252,16 @@ export default function ProfilePage() {
         </section>
 
         {/* ─── Change password ─────────────────── */}
-        <section className="mt-8">
+        <section className="mt-6">
           <ChangePasswordCard />
         </section>
 
         {/* Footer */}
-        <p className="mt-10 text-center text-xs font-semibold text-amber-950/60">
-          Keep guessing — every correct answer counts. 🍌
+        <p className="mt-10 text-center text-xs font-black text-amber-900/70">
+          Banana Expedition Scout ID • Every riddle cracked brings honor! 🐵🍌
         </p>
-      </div>
-    </main>
+      </main>
+    </div>
   );
 }
 
@@ -273,16 +285,16 @@ function StatCard({
   accent: keyof typeof ACCENTS;
 }) {
   return (
-    <div className="group rounded-2xl border border-white/60 bg-white/90 p-4 shadow-lg shadow-amber-900/10 backdrop-blur-xl transition-transform duration-200 hover:-translate-y-0.5">
+    <div className="group rounded-3xl border-3 border-amber-950/70 bg-amber-50/95 p-4 shadow-md backdrop-blur-xl transition-all duration-200 hover:-translate-y-1">
       <div
-        className={`mb-2 flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br ${ACCENTS[accent]} text-lg shadow-md`}
+        className={`mb-2 flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-br ${ACCENTS[accent]} text-lg shadow-sm border border-amber-900/20`}
       >
         {icon}
       </div>
-      <p className="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">
+      <p className="text-[10px] font-black uppercase tracking-wider text-amber-900/70">
         {label}
       </p>
-      <p className="mt-1 text-2xl font-extrabold tabular-nums text-slate-900">
+      <p className="mt-1 text-2xl font-black tabular-nums text-amber-950">
         {value}
       </p>
     </div>
@@ -293,13 +305,13 @@ function RoleBadge({ role }: { role: string }) {
   const isAdmin = role === 'admin';
   return (
     <span
-      className={`rounded-full px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider ${
+      className={`rounded-full px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider border ${
         isAdmin
-          ? 'bg-purple-100 text-purple-700'
-          : 'bg-emerald-100 text-emerald-700'
+          ? 'bg-purple-100 text-purple-900 border-purple-900/30'
+          : 'bg-emerald-100 text-emerald-900 border-emerald-900/30'
       }`}
     >
-      {isAdmin ? '👑 Admin' : '✓ Member'}
+      {isAdmin ? '👑 Admin' : '✓ Explorer Scout'}
     </span>
   );
 }
@@ -342,23 +354,23 @@ function ChangePasswordCard() {
   }
 
   return (
-    <div className="overflow-hidden rounded-3xl border border-white/60 bg-white/90 shadow-xl shadow-amber-900/10 backdrop-blur-xl">
+    <div className="overflow-hidden rounded-3xl border-3 border-amber-950/70 bg-amber-50/95 shadow-xl backdrop-blur-xl">
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
-        className="flex w-full items-center justify-between px-5 py-4 text-left transition hover:bg-amber-50/40"
+        className="flex w-full items-center justify-between px-5 py-4 text-left transition hover:bg-amber-100/60 cursor-pointer"
       >
         <div className="flex items-center gap-3">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-slate-100 to-slate-200 text-lg">
+          <div className="flex h-10 w-10 items-center justify-center rounded-2xl border border-amber-900/30 bg-amber-200 text-lg shadow-sm">
             🔐
           </div>
           <div>
-            <p className="text-sm font-extrabold text-slate-900">Change Password</p>
-            <p className="text-xs text-slate-500">Update your account password</p>
+            <p className="text-sm font-black text-amber-950">Jungle Lockbox (Change Password)</p>
+            <p className="text-xs font-bold text-amber-900/70">Update your account expedition secret</p>
           </div>
         </div>
         <svg
-          className={`h-5 w-5 text-slate-400 transition-transform ${open ? 'rotate-180' : ''}`}
+          className={`h-5 w-5 text-amber-900/70 transition-transform ${open ? 'rotate-180' : ''}`}
           viewBox="0 0 20 20"
           fill="currentColor"
         >
@@ -371,14 +383,14 @@ function ChangePasswordCard() {
       </button>
 
       {open && (
-        <form onSubmit={handleSubmit} className="space-y-4 border-t border-amber-100 px-5 py-5">
+        <form onSubmit={handleSubmit} className="space-y-4 border-t-2 border-amber-900/15 px-5 py-5">
           {success && (
-            <div className="rounded-xl border border-green-200 bg-green-50 px-3.5 py-2.5 text-sm font-semibold text-green-700">
+            <div className="rounded-2xl border-2 border-emerald-600/40 bg-emerald-100 px-3.5 py-2.5 text-xs font-black text-emerald-900 shadow-sm">
               ✅ {success}
             </div>
           )}
           {error && (
-            <div className="rounded-xl border border-red-200 bg-red-50 px-3.5 py-2.5 text-sm font-semibold text-red-700">
+            <div className="rounded-2xl border-2 border-rose-600/40 bg-rose-100 px-3.5 py-2.5 text-xs font-black text-rose-900 shadow-sm">
               ⚠️ {error}
             </div>
           )}
@@ -507,44 +519,39 @@ function FloatingBananas() {
 
 function ProfileSkeleton() {
   return (
-    <main className="relative min-h-screen bg-gradient-to-br from-yellow-300 via-amber-400 to-orange-500">
-      <div className="mx-auto max-w-3xl px-4 py-8 sm:px-6 sm:py-12">
-        <div className="animate-pulse overflow-hidden rounded-3xl border border-white/60 bg-white/70">
-          <div className="h-24 bg-amber-300/50" />
-          <div className="px-6 pb-6 sm:px-8">
-            <div className="-mt-12 h-24 w-24 rounded-3xl bg-slate-300" />
-            <div className="mt-4 space-y-2">
-              <div className="h-6 w-40 rounded bg-slate-300" />
-              <div className="h-4 w-56 rounded bg-slate-200" />
-            </div>
-          </div>
+    <div className="relative flex min-h-screen flex-col overflow-x-hidden text-slate-900">
+      <JungleBackground />
+      <GameNav />
+      <main className="relative z-10 flex flex-1 items-center justify-center p-4">
+        <div className="flex flex-col items-center gap-3 rounded-3xl border-4 border-amber-900/30 bg-amber-100/95 px-8 py-6 text-base font-black text-amber-950 shadow-2xl backdrop-blur-xl animate-bounce">
+          <span className="text-3xl animate-spin">🍌</span>
+          <span>Loading Jungle Scout Passport…</span>
         </div>
-        <div className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-4">
-          {Array.from({ length: 4 }).map((_, i) => (
-            <div key={i} className="h-28 animate-pulse rounded-2xl bg-white/70" />
-          ))}
-        </div>
-      </div>
-    </main>
+      </main>
+    </div>
   );
 }
 
 function ProfileError({ message }: { message: string }) {
   return (
-    <main className="relative flex min-h-screen items-center justify-center bg-gradient-to-br from-yellow-300 via-amber-400 to-orange-500 p-4">
-      <div className="w-full max-w-md rounded-2xl border border-red-200 bg-white p-6 text-center shadow-xl">
-        <div className="mb-3 text-4xl">⚠️</div>
-        <h1 className="mb-2 text-lg font-extrabold text-slate-900">
-          Could not load your profile
-        </h1>
-        <p className="mb-5 text-sm text-slate-500">{message || 'Please try again.'}</p>
-        <Link
-          href="/play"
-          className="inline-block rounded-xl bg-gradient-to-r from-amber-400 to-yellow-500 px-5 py-2.5 text-sm font-bold text-amber-950 shadow-lg shadow-amber-500/30"
-        >
-          Back to Play
-        </Link>
-      </div>
-    </main>
+    <div className="relative flex min-h-screen flex-col overflow-x-hidden text-slate-900">
+      <JungleBackground />
+      <GameNav />
+      <main className="relative z-10 flex flex-1 items-center justify-center p-4">
+        <div className="w-full max-w-md rounded-3xl border-4 border-rose-900/40 bg-amber-50 p-6 text-center shadow-2xl backdrop-blur-xl">
+          <div className="mb-3 text-4xl">⚠️</div>
+          <h1 className="mb-2 text-lg font-black text-amber-950">
+            Could Not Load Jungle Passport
+          </h1>
+          <p className="mb-5 text-xs font-bold text-amber-900/70">{message || 'Please check your connection and try again.'}</p>
+          <Link
+            href="/play"
+            className="inline-block rounded-2xl bg-gradient-to-r from-amber-500 to-yellow-500 px-6 py-2.5 text-xs font-black text-amber-950 shadow-md hover:brightness-110 active:scale-95"
+          >
+            Back to Trails 🌴
+          </Link>
+        </div>
+      </main>
+    </div>
   );
 }
